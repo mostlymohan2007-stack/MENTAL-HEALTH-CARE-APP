@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Mental Wellness Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="dark-mode-toggle">🌙</button>
+    </header>
+    <main>
+        <section id="landing">
+            <div id="greeting"></div>
+            <h1>Your Mental Wellness Companion</h1>
+            <p>Track your mood. Understand yourself. Feel better every day.</p>
+            <button id="start-btn">Start Check-In</button>
+        </section>
+        <section id="checkin" class="hidden">
+            <div id="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="progress">Step 1/4</div>            <div id="error-message" class="error hidden"></div>            <div id="step1" class="step">
+                <h2>How are you feeling today?</h2>
+                <div class="mood-buttons">
+                    <button class="mood-btn" data-mood="happy">😊 Happy</button>
+                    <button class="mood-btn" data-mood="neutral">😐 Neutral</button>
+                    <button class="mood-btn" data-mood="sad">😞 Sad</button>
+                    <button class="mood-btn" data-mood="angry">😡 Angry</button>
+                </div>
+            </div>
+            <div id="step2" class="step hidden">
+                <h2>How many hours did you sleep last night?</h2>
+                <input type="number" id="sleep-input" min="0" max="24" placeholder="e.g., 8">
+            </div>
+            <div id="step3" class="step hidden">
+                <h2>What's your stress level? (1-10)</h2>
+                <input type="range" id="stress-slider" min="1" max="10" value="5">
+                <div id="stress-value">5</div>
+            </div>
+            <div id="step4" class="step hidden">
+                <h2>What's your energy level?</h2>
+                <div class="energy-buttons">
+                    <button class="energy-btn" data-energy="low">Low</button>
+                    <button class="energy-btn" data-energy="medium">Medium</button>
+                    <button class="energy-btn" data-energy="high">High</button>
+                </div>
+            </div>
+            <div id="step5" class="step hidden">
+                <h2>Have you been feeling anxious recently?</h2>
+                <p class="helper-text">Just answer honestly, no pressure</p>
+                <div class="yes-no-buttons">
+                    <button class="yes-no-btn" data-answer="no">No</button>
+                    <button class="yes-no-btn" data-answer="yes">Yes</button>
+                </div>
+            </div>
+            <div id="step6" class="step hidden">
+                <h2>Are you able to focus on your tasks?</h2>
+                <p class="helper-text">Just answer honestly, no pressure</p>
+                <div class="yes-no-buttons">
+                    <button class="yes-no-btn" data-answer="yes">Yes</button>
+                    <button class="yes-no-btn" data-answer="no">No</button>
+                </div>
+            </div>
+            <div id="step7" class="step hidden">
+                <h2>How often do you feel overwhelmed?</h2>
+                <p class="helper-text">Just answer honestly, no pressure</p>
+                <div class="option-buttons">
+                    <button class="option-btn" data-option="never">Never</button>
+                    <button class="option-btn" data-option="sometimes">Sometimes</button>
+                    <button class="option-btn" data-option="often">Often</button>
+                </div>
+            </div>
+            <div id="step8" class="step hidden">
+                <h2>Have you taken breaks today?</h2>
+                <p class="helper-text">Just answer honestly, no pressure</p>
+                <div class="yes-no-buttons">
+                    <button class="yes-no-btn" data-answer="yes">Yes</button>
+                    <button class="yes-no-btn" data-answer="no">No</button>
+                </div>
+            </div>
+            <div id="step9" class="step hidden">
+                <h2>Do you feel socially connected?</h2>
+                <p class="helper-text">Just answer honestly, no pressure</p>
+                <div class="yes-no-buttons">
+                    <button class="yes-no-btn" data-answer="yes">Yes</button>
+                    <button class="yes-no-btn" data-answer="no">No</button>
+                </div>
+            </div>
+            <div id="step10" class="step hidden">
+                <h2>How motivated are you today?</h2>
+                <p class="helper-text">Just answer honestly, no pressure</p>
+                <div class="motivation-buttons">
+                    <button class="motivation-btn" data-motivation="low">Low</button>
+                    <button class="motivation-btn" data-motivation="medium">Medium</button>
+                    <button class="motivation-btn" data-motivation="high">High</button>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button id="back-btn" class="hidden">Back</button>
+                <button id="next-btn">Next</button>
+            </div>
+        </section>
+        <section id="result" class="hidden">
+            <div id="result-card">
+                <div id="result-emoji"></div>
+                <h2 id="result-title"></h2>
+                <p id="result-message"></p>
+                <ul id="suggestions"></ul>
+                <div id="motivational-quote"></div>
+            </div>
+            <button id="new-checkin-btn">New Check-In</button>
+            <button id="reset-btn">Start Again</button>
+        </section>
+        <section id="history">
+            <h3>Recent Check-Ins</h3>
+            <div id="history-cards"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

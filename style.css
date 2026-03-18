@@ -1,0 +1,439 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    margin: 0;
+    padding: 0;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #ecf0f1;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#dark-mode-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+#dark-mode-toggle:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#dark-mode-toggle:active {
+    transform: scale(0.9);
+    transition: transform 0.1s ease;
+}
+
+body.dark #dark-mode-toggle {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Main Layout */
+main {
+    margin: 10px auto;
+    padding: 15px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Sections */
+section {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+section.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+/* Landing */
+#greeting {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+    animation: fadeIn 0.8s ease;
+}
+
+#landing h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    animation: fadeIn 1s ease;
+}
+
+#landing p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    opacity: 0.8;
+    animation: fadeIn 1.2s ease;
+}
+
+#start-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-width: 180px;
+}
+
+#start-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#start-btn:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+#start-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Check-in */
+#progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.6);
+    width: 25%;
+    transition: width 0.5s ease;
+}
+
+#progress {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    opacity: 0.7;
+}
+
+.step {
+    margin-bottom: 20px;
+}
+
+.step h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.helper-text {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 15px;
+}
+
+.mood-buttons, .energy-buttons, .yes-no-buttons, .option-buttons, .motivation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.mood-btn, .energy-btn, .yes-no-btn, .option-btn, .motivation-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 15px 20px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-width: 120px;
+    text-align: center;
+}
+
+.mood-btn:hover, .energy-btn:hover, .yes-no-btn:hover, .option-btn:hover, .motivation-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mood-btn:active, .energy-btn:active, .yes-no-btn:active, .option-btn:active, .motivation-btn:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+.mood-btn.selected, .energy-btn.selected, .yes-no-btn.selected, .option-btn.selected, .motivation-btn.selected {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mood-btn:disabled, .energy-btn:disabled, .yes-no-btn:disabled, .option-btn:disabled, .motivation-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#sleep-input {
+    width: 100%;
+    max-width: 200px;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+    backdrop-filter: blur(10px);
+}
+
+#stress-slider {
+    width: 100%;
+    max-width: 300px;
+    margin: 20px 0;
+}
+
+#stress-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 20px;
+}
+
+#back-btn, #next-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-width: 100px;
+}
+
+#back-btn:hover, #next-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#back-btn:active, #next-btn:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+#back-btn:disabled, #next-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#back-btn:hover, #next-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Result */
+#result-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    margin-bottom: 20px;
+}
+
+#result-emoji {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+#result-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+#result-message {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+#suggestions {
+    text-align: left;
+    list-style: none;
+    padding: 0;
+}
+
+#suggestions li {
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+}
+
+#suggestions li:before {
+    content: "💡";
+    position: absolute;
+    left: 0;
+}
+
+#motivational-quote {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+#new-checkin-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-width: 140px;
+}
+
+#new-checkin-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#new-checkin-btn:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+#reset-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-width: 120px;
+    margin-left: 10px;
+}
+
+#reset-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#reset-btn:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+/* History */
+#history h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+#history-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    text-align: left;
+}
+
+.history-card h4 {
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+.history-card p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #landing h1 {
+        font-size: 2rem;
+    }
+    .mood-buttons, .energy-buttons, .yes-no-buttons, .option-buttons, .motivation-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .mood-btn, .energy-btn, .yes-no-btn, .option-btn, .motivation-btn {
+        width: 200px;
+        min-width: 200px;
+    }
+    .nav-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    #new-checkin-btn, #reset-btn {
+        width: 100%;
+        margin: 5px 0;
+        min-width: auto;
+    }
+    #start-btn {
+        width: 100%;
+        min-width: auto;
+    }
+}
